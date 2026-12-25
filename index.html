@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SealedKopi — sealed-bid coffee auctions, bids encrypted with FHE</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #17110b; color: #f3e9dc; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px; }
+  h1 { font-size: 2.4rem; margin: 0 0 8px; }
+  .sub { color: #c9b299; font-size: 1.1rem; }
+  .card { background: #241a10; border: 1px solid #3d2c1a; border-radius: 14px; padding: 20px; margin: 24px 0; }
+  .lock { font-size: 1.6rem; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 8px 4px; border-bottom: 1px solid #3d2c1a; }
+  td:last-child { text-align: right; color: #e8c98a; }
+  .note { color: #a98f6f; font-size: .95rem; }
+  code { background: #17110b; padding: 2px 6px; border-radius: 6px; }
+  a { color: #e8c98a; }
+</style>
+</head>
+<body>
+<main>
+  <h1>☕ SealedKopi</h1>
+  <p class="sub">Sealed-bid coffee-lot auctions on BNB Chain. Bids are
+  FHE-encrypted with the Zama Protocol — if you lose, your bid stays
+  encrypted forever.</p>
+
+  <div class="card">
+    <div class="lock">🔒 Lot #1 — Temanggung Robusta, 60 kg, cupping 84</div>
+    <table>
+      <tr><td>Status</td><td>✅ settled on BSC testnet, 19 Dec 2026</td></tr>
+      <tr><td>Reserve (public, demo scale)</td><td>0.00001 tBNB</td></tr>
+      <tr><td>Uniform deposit (demo scale)</td><td>0.00002 tBNB</td></tr>
+      <tr><td>Bids placed</td><td>4 · amounts encrypted</td></tr>
+      <tr><td>Revealed at settle</td><td>winner + price only (0.000018 tBNB)</td></tr>
+      <tr><td>Losing bids</td><td>🔒 still encrypted — no reveal path exists</td></tr>
+    </table>
+    <p class="note">Live evidence:
+    <a href="https://testnet.bscscan.com/address/0xd376C50A38e1932194C92337e1F5FfB14b6a0bBb">contract</a> ·
+    <a href="https://testnet.bscscan.com/tx/0x6e090eb42c42142c96e12347a830fae8d32074be046cf532f24eebbf7e3a5078">create lot</a> ·
+    <a href="https://testnet.bscscan.com/tx/0x9581d80051c7f7cb82755ec3c9fea5785a6a22cc037fbceab1225ec34cd91066">settle</a> ·
+    <a href="https://testnet.bscscan.com/tx/0xc456e823a6e0b8793b09da8259330444590109df4d370f6b25a944f2a6e44424">final claim</a>.
+    Full run: create → 4 encrypted bids → reveal → settle → ship →
+    confirm receipt → all five claims.</p>
+    <p class="note">The contract tracks the highest bid and winner as
+    ciphertexts (<code>FHE.gt</code> / <code>FHE.select</code>). Losing bids
+    are never stored as decryptable handles — nobody can reveal them, not
+    even the seller.</p>
+  </div>
+
+  <div class="card">
+    <h2>How settlement works</h2>
+    <p>Losers are refunded in full. The winner's excess returns immediately;
+    the price stays in escrow until the seller ships (tracking note
+    on-chain) and the buyer confirms receipt. No shipment, full refund.
+    No fee, no admin.</p>
+    <p class="note">BNB Privacy Hackathon · Zama track · BSC testnet
+    (chain 97) · contract
+    <code>0xd376C50A38e1932194C92337e1F5FfB14b6a0bBb</code></p>
+  </div>
+</main>
+</body>
+</html>
